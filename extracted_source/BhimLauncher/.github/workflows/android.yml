@@ -28,6 +28,20 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      # jre_lwjgl3glfw requires a Java 8 toolchain
+      - name: Set up JDK 8 (toolchain for jre_lwjgl3glfw)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '8'
+
+      # Restore JDK 17 as the active default after installing JDK 8
+      - name: Restore JDK 17 as default
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -37,10 +51,8 @@ jobs:
         run: |
           echo "y" | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "ndk;28.2.13676358" 2>&1 | tail -5 || true
-          # Verify installation
           ls "$ANDROID_HOME/ndk/28.2.13676358" 2>/dev/null && \
-            echo "NDK installed at $ANDROID_HOME/ndk/28.2.13676358" || \
-            echo "NDK install step completed"
+            echo "NDK installed" || echo "NDK install step completed"
 
       - name: Get LTW (optional upstream dependency)
         uses: dawidd6/action-download-artifact@v6
@@ -79,7 +91,6 @@ jobs:
           md5sum    BhimLauncher-debug-noruntime.apk > BhimLauncher-debug-noruntime.md5
           sha256sum BhimLauncher-debug-full.apk      > BhimLauncher-debug-full.sha256
           sha256sum BhimLauncher-debug-noruntime.apk > BhimLauncher-debug-noruntime.sha256
-          echo "=== Checksums ==="
           cat BhimLauncher-debug-full.sha256
           cat BhimLauncher-debug-noruntime.sha256
 
@@ -87,9 +98,6 @@ jobs:
         run: |
           echo "=== Build complete ==="
           ls -lh out/*.apk
-          echo ""
-          echo "APK sizes:"
-          du -sh out/*.apk
 
       - name: Upload Debug APK (Full runtime)
         uses: actions/upload-artifact@v4

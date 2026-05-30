@@ -1,0 +1,2 @@
+out/BhimLauncher-full-debug.apk filter=lfs diff=lfs merge=lfs -text
+out/BhimLauncher-full-debug.zip filter=lfs diff=lfs merge=lfs -text

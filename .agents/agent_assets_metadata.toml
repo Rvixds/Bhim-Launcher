@@ -5,4 +5,16 @@ generated = []
 id = "vcRm_0vcv1mSlRQnXNacR"
 uri = "file://BhimLauncher_with_workflows.tar.gz"
 type = "unspecified"
-title = "BhimLauncher — complete project with workflows"
+title = "BhimLauncher source code + CI/CD workflows (all fixes applied)"
+
+[[outputs]]
+id = "2OlwYJ6g0HsuizyUzJTet"
+uri = "file://out/BhimLauncher-full-debug.zip"
+type = "unspecified"
+title = "BhimLauncher-full-debug.zip (70 MB — Full APK + checksums)"
+
+[[outputs]]
+id = "zKqZ0cmd-OxBkqeKC3W_q"
+uri = "file://out/BhimLauncher-noruntime-debug.zip"
+type = "unspecified"
+title = "BhimLauncher-noruntime-debug.zip (44 MB — No-runtime APK + checksums)"

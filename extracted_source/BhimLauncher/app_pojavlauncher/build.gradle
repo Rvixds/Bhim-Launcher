@@ -19,6 +19,7 @@ static def getDateSeconds() {
 }
 
 def getVersionName = {
+    if (grgit == null) return "LOCAL-bhim-" + getDate()
     def currentBranch = grgit.branch.current()
     def latestCommit = grgit.log(maxCommits: 1)
     def dateToday = getDate()
