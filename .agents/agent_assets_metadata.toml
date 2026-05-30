@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "vcRm_0vcv1mSlRQnXNacR"
+uri = "file://BhimLauncher_with_workflows.tar.gz"
+type = "unspecified"
+title = "BhimLauncher — complete project with workflows"
